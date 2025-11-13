@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Juniors Cup 2025 - Gestion Tournoi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .login-screen h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin-top: 10px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+
+        /* Stats Dashboard */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            padding: 0 30px;
+            gap: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Buttons in table */
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 14px;
+            margin: 0 5px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-edit {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-small:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        /* Messages */
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.active {
+            display: block;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Match Card */
+        .match-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .team {
+            flex: 1;
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .team-score {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 10px;
+        }
+
+        .vs {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #999;
+            margin: 0 20px;
+        }
+
+        .match-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .match-detail {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tabs {
+                overflow-x: auto;
+                padding: 0 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loadingScreen">
+        <div class="spinner"></div>
+        <p style="margin-top: 20px; color: white; font-weight: 600;">Chargement...</p>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <h2>🏆 Swiss Juniors Cup 2025</h2>
+        <div id="loginMessage" class="message"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginPassword">Mot de passe</label>
+                <input type="password" id="loginPassword" placeholder="Entrez le mot de passe" required>
+            </div>
+            <button type="submit" class="btn">Se connecter</button>
+        </form>
+    </div>
+
+    <!-- Main App -->
+    <div class="container hidden" id="mainApp">
+        <div class="header">
+            <button class="logout-btn" id="logoutBtn">Déconnexion</button>
+            <h1>🏆 Swiss Juniors Cup 2025</h1>
+            <p>Système de Gestion du Tournoi</p>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Équipes</h3>
+                <div class="value" id="statEquipes">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Matchs</h3>
+                <div class="value" id="statMatchs">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Joueurs</h3>
+                <div class="value" id="statJoueurs">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Événements</h3>
+                <div class="value" id="statEvenements">0</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="equipes">Équipes</button>
+            <button class="tab" data-tab="matchs">Matchs</button>
+            <button class="tab" data-tab="joueurs">Joueurs</button>
+            <button class="tab" data-tab="evenements">Événements</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div id="message" class="message"></div>
+
+            <!-- Équipes Tab -->
+            <div class="tab-content active" id="equipes-content">
+                <button class="btn" onclick="openModal('equipeModal')">➕ Ajouter une équipe</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Ville</th>
+                                <th>Entraîneur</th>
+                                <th>Joueurs</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="equipesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Matchs Tab -->
+            <div class="tab-content" id="matchs-content">
+                <button class="btn" onclick="openModal('matchModal')">➕ Ajouter un match</button>
+                <div id="matchsList"></div>
+            </div>
+
+            <!-- Joueurs Tab -->
+            <div class="tab-content" id="joueurs-content">
+                <button class="btn" onclick="openModal('joueurModal')">➕ Ajouter un joueur</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Équipe</th>
+                                <th>Poste</th>
+                                <th>Numéro</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="joueursTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Événements Tab -->
+            <div class="tab-content" id="evenements-content">
+                <button class="btn" onclick="openModal('evenementModal')">➕ Ajouter un événement</button>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Match</th>
+                                <th>Joueur</th>
+                                <th>Type</th>
+                                <th>Minute</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="evenementsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Équipe -->
+    <div class="modal" id="equipeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="equipeModalTitle">Ajouter une équipe</h2>
+                <span class="close-modal" onclick="closeModal('equipeModal')">&times;</span>
+            </div>
+            <form id="equipeForm">
+                <input type="hidden" id="equipeId">
+                <div class="form-group">
+                    <label for="equipeNom">Nom de l'équipe *</label>
+                    <input type="text" id="equipeNom" required>
+                </div>
+                <div class="form-group">
+                    <label for="equipeVille">Ville</label>
+                    <input type="text" id="equipeVille">
+                </div>
+                <div class="form-group">
+                    <label for="equipeEntraineur">Entraîneur</label>
+                    <input type="text" id="equipeEntraineur">
+                </div>
+                <button type="submit" class="btn">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Match -->
+    <div class="modal" id="matchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="matchModalTitle">Ajouter un match</h2>
+                <span class="close-modal" onclick="closeModal('matchModal')">&times;</span>
+            </div>
+            <form id="matchForm">
+                <input type="hidden" id="matchId">
+                <div class="form-group">
+                    <label for="matchEquipe1">Équipe 1 *</label>
+                    <select id="matchEquipe1" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="matchEquipe2">Équipe 2 *</label>
+                    <select id="matchEquipe2" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="matchDate">Date *</label>
+                    <input type="datetime-local" id="matchDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="matchLieu">Lieu</label>
+                    <input type="text" id="matchLieu">
+                </div>
+                <div class="form-group">
+                    <label for="matchScore1">Score Équipe 1</label>
+                    <input type="number" id="matchScore1" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="matchScore2">Score Équipe 2</label>
+                    <input type="number" id="matchScore2" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="matchStatut">Statut *</label>
+                    <select id="matchStatut" required>
+                        <option value="à venir">À venir</option>
+                        <option value="en cours">En cours</option>
+                        <option value="terminé">Terminé</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Joueur -->
+    <div class="modal" id="joueurModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="joueurModalTitle">Ajouter un joueur</h2>
+                <span class="close-modal" onclick="closeModal('joueurModal')">&times;</span>
+            </div>
+            <form id="joueurForm">
+                <input type="hidden" id="joueurId">
+                <div class="form-group">
+                    <label for="joueurNom">Nom *</label>
+                    <input type="text" id="joueurNom" required>
+                </div>
+                <div class="form-group">
+                    <label for="joueurPrenom">Prénom *</label>
+                    <input type="text" id="joueurPrenom" required>
+                </div>
+                <div class="form-group">
+                    <label for="joueurEquipe">Équipe *</label>
+                    <select id="joueurEquipe" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="joueurPoste">Poste</label>
+                    <select id="joueurPoste">
+                        <option value="">Sélectionner...</option>
+                        <option value="Gardien">Gardien</option>
+                        <option value="Défenseur">Défenseur</option>
+                        <option value="Milieu">Milieu</option>
+                        <option value="Attaquant">Attaquant</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="joueurNumero">Numéro</label>
+                    <input type="number" id="joueurNumero" min="1" max="99">
+                </div>
+                <button type="submit" class="btn">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Événement -->
+    <div class="modal" id="evenementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="evenementModalTitle">Ajouter un événement</h2>
+                <span class="close-modal" onclick="closeModal('evenementModal')">&times;</span>
+            </div>
+            <form id="evenementForm">
+                <input type="hidden" id="evenementId">
+                <div class="form-group">
+                    <label for="evenementMatch">Match *</label>
+                    <select id="evenementMatch" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="evenementJoueur">Joueur *</label>
+                    <select id="evenementJoueur" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="evenementType">Type *</label>
+                    <select id="evenementType" required>
+                        <option value="But">⚽ But</option>
+                        <option value="Carton jaune">🟨 Carton jaune</option>
+                        <option value="Carton rouge">🟥 Carton rouge</option>
+                        <option value="Remplacement">🔄 Remplacement</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="evenementMinute">Minute *</label>
+                    <input type="number" id="evenementMinute" min="1" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="evenementDescription">Description</label>
+                    <textarea id="evenementDescription" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, getDocs, query, orderBy, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+
+        // Configuration Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDsHtK7pvYiEoQzMnfkkLLLoiQfYLy-VFs",
+            authDomain: "swiss-juniors-cup-2025.firebaseapp.com",
+            projectId: "swiss-juniors-cup-2025",
+            storageBucket: "swiss-juniors-cup-2025.firebasestorage.app",
+            messagingSenderId: "1002726898430",
+            appId: "1:1002726898430:web:461c52d651af66ba4743af"
+        };
+
+        // Initialiser Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Mot de passe admin (à changer !)
+        const ADMIN_PASSWORD = 'swiss2025';
+
+        // Variables globales
+        let currentUser = null;
+        let equipes = [];
+        let matchs = [];
+        let joueurs = [];
+        let evenements = [];
+
+        // Éléments DOM
+        const loginScreen = document.getElementById('loginScreen');
+        const mainApp = document.getElementById('mainApp');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loginForm = document.getElementById('loginForm');
+        const loginMessage = document.getElementById('loginMessage');
+
+        // Gestion de l'authentification
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = document.getElementById('loginPassword').value;
+
+            if (password === ADMIN_PASSWORD) {
+                try {
+                    await signInAnonymously(auth);
+                    showMessage(loginMessage, 'Connexion réussie !', 'success');
+                } catch (error) {
+                    showMessage(loginMessage, 'Erreur de connexion: ' + error.message, 'error');
+                }
+            } else {
+                showMessage(loginMessage, 'Mot de passe incorrect', 'error');
+            }
+        });
+
+        // Observer l'état d'authentification
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                loginScreen.classList.add('hidden');
+                mainApp.classList.remove('hidden');
+                initApp();
+            } else {
+                loginScreen.classList.remove('hidden');
+                mainApp.classList.add('hidden');
+            }
+        });
+
+        // Déconnexion
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await auth.signOut();
+            location.reload();
+        });
+
+        // Initialiser l'application
+        async function initApp() {
+            loadingScreen.style.display = 'block';
+            
+            // Charger les données en temps réel
+            onSnapshot(collection(db, 'equipes'), (snapshot) => {
+                equipes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                displayEquipes();
+                updateStats();
+                populateEquipesSelects();
+            });
+
+            onSnapshot(collection(db, 'matchs'), (snapshot) => {
+                matchs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                displayMatchs();
+                updateStats();
+                populateMatchsSelects();
+            });
+
+            onSnapshot(collection(db, 'joueurs'), (snapshot) => {
+                joueurs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                displayJoueurs();
+                updateStats();
+                populateJoueursSelects();
+            });
+
+            onSnapshot(collection(db, 'evenements'), (snapshot) => {
+                evenements = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                displayEvenements();
+                updateStats();
+            });
+
+            loadingScreen.style.display = 'none';
+        }
+
+        // Mettre à jour les statistiques
+        function updateStats() {
+            document.getElementById('statEquipes').textContent = equipes.length;
+            document.getElementById('statMatchs').textContent = matchs.length;
+            document.getElementById('statJoueurs').textContent = joueurs.length;
+            document.getElementById('statEvenements').textContent = evenements.length;
+        }
+
+        // Navigation entre les onglets
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.dataset.tab;
+                
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tabName + '-content').classList.add('active');
+            });
+        });
+
+        // CRUD Équipes
+        document.getElementById('equipeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('equipeId').value;
+            const data = {
+                nom: document.getElementById('equipeNom').value,
+                ville: document.getElementById('equipeVille').value,
+                entraineur: document.getElementById('equipeEntraineur').value,
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                if (id) {
+                    await updateDoc(doc(db, 'equipes', id), data);
+                    showMessage(document.getElementById('message'), 'Équipe modifiée avec succès !', 'success');
+                } else {
+                    await addDoc(collection(db, 'equipes'), data);
+                    showMessage(document.getElementById('message'), 'Équipe ajoutée avec succès !', 'success');
+                }
+                closeModal('equipeModal');
+                document.getElementById('equipeForm').reset();
+            } catch (error) {
+                showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+            }
+        });
+
+        function displayEquipes() {
+            const tbody = document.getElementById('equipesTable');
+            tbody.innerHTML = equipes.map(equipe => {
+                const nbJoueurs = joueurs.filter(j => j.equipeId === equipe.id).length;
+                return `
+                    <tr>
+                        <td>${equipe.nom}</td>
+                        <td>${equipe.ville || '-'}</td>
+                        <td>${equipe.entraineur || '-'}</td>
+                        <td>${nbJoueurs} joueur(s)</td>
+                        <td>
+                            <button class="btn-small btn-edit" onclick="editEquipe('${equipe.id}')">✏️ Modifier</button>
+                            <button class="btn-small btn-delete" onclick="deleteEquipe('${equipe.id}')">🗑️ Supprimer</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.editEquipe = function(id) {
+            const equipe = equipes.find(e => e.id === id);
+            document.getElementById('equipeId').value = id;
+            document.getElementById('equipeNom').value = equipe.nom;
+            document.getElementById('equipeVille').value = equipe.ville || '';
+            document.getElementById('equipeEntraineur').value = equipe.entraineur || '';
+            document.getElementById('equipeModalTitle').textContent = 'Modifier l\'équipe';
+            openModal('equipeModal');
+        };
+
+        window.deleteEquipe = async function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette équipe ?')) {
+                try {
+                    await deleteDoc(doc(db, 'equipes', id));
+                    showMessage(document.getElementById('message'), 'Équipe supprimée avec succès !', 'success');
+                } catch (error) {
+                    showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+                }
+            }
+        };
+
+        // CRUD Matchs
+        document.getElementById('matchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('matchId').value;
+            const data = {
+                equipe1Id: document.getElementById('matchEquipe1').value,
+                equipe2Id: document.getElementById('matchEquipe2').value,
+                date: document.getElementById('matchDate').value,
+                lieu: document.getElementById('matchLieu').value,
+                score1: parseInt(document.getElementById('matchScore1').value) || 0,
+                score2: parseInt(document.getElementById('matchScore2').value) || 0,
+                statut: document.getElementById('matchStatut').value,
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                if (id) {
+                    await updateDoc(doc(db, 'matchs', id), data);
+                    showMessage(document.getElementById('message'), 'Match modifié avec succès !', 'success');
+                } else {
+                    await addDoc(collection(db, 'matchs'), data);
+                    showMessage(document.getElementById('message'), 'Match ajouté avec succès !', 'success');
+                }
+                closeModal('matchModal');
+                document.getElementById('matchForm').reset();
+            } catch (error) {
+                showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+            }
+        });
+
+        function displayMatchs() {
+            const container = document.getElementById('matchsList');
+            container.innerHTML = matchs.map(match => {
+                const equipe1 = equipes.find(e => e.id === match.equipe1Id);
+                const equipe2 = equipes.find(e => e.id === match.equipe2Id);
+                const dateObj = new Date(match.date);
+                const dateStr = dateObj.toLocaleDateString('fr-FR', { 
+                    day: '2-digit', 
+                    month: '2-digit', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                return `
+                    <div class="match-card">
+                        <div class="match-teams">
+                            <div class="team">
+                                <div class="team-name">${equipe1?.nom || 'Équipe 1'}</div>
+                                <div class="team-score">${match.score1}</div>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <div class="team-name">${equipe2?.nom || 'Équipe 2'}</div>
+                                <div class="team-score">${match.score2}</div>
+                            </div>
+                        </div>
+                        <div class="match-info">
+                            <span class="match-detail">📅 ${dateStr}</span>
+                            <span class="match-detail">📍 ${match.lieu || 'À définir'}</span>
+                            <span class="match-detail">🔔 ${match.statut}</span>
+                        </div>
+                        <div style="margin-top: 15px; text-align: center;">
+                            <button class="btn-small btn-edit" onclick="editMatch('${match.id}')">✏️ Modifier</button>
+                            <button class="btn-small btn-delete" onclick="deleteMatch('${match.id}')">🗑️ Supprimer</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.editMatch = function(id) {
+            const match = matchs.find(m => m.id === id);
+            document.getElementById('matchId').value = id;
+            document.getElementById('matchEquipe1').value = match.equipe1Id;
+            document.getElementById('matchEquipe2').value = match.equipe2Id;
+            document.getElementById('matchDate').value = match.date;
+            document.getElementById('matchLieu').value = match.lieu || '';
+            document.getElementById('matchScore1').value = match.score1;
+            document.getElementById('matchScore2').value = match.score2;
+            document.getElementById('matchStatut').value = match.statut;
+            document.getElementById('matchModalTitle').textContent = 'Modifier le match';
+            openModal('matchModal');
+        };
+
+        window.deleteMatch = async function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce match ?')) {
+                try {
+                    await deleteDoc(doc(db, 'matchs', id));
+                    showMessage(document.getElementById('message'), 'Match supprimé avec succès !', 'success');
+                } catch (error) {
+                    showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+                }
+            }
+        };
+
+        // CRUD Joueurs
+        document.getElementById('joueurForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('joueurId').value;
+            const data = {
+                nom: document.getElementById('joueurNom').value,
+                prenom: document.getElementById('joueurPrenom').value,
+                equipeId: document.getElementById('joueurEquipe').value,
+                poste: document.getElementById('joueurPoste').value,
+                numero: parseInt(document.getElementById('joueurNumero').value) || null,
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                if (id) {
+                    await updateDoc(doc(db, 'joueurs', id), data);
+                    showMessage(document.getElementById('message'), 'Joueur modifié avec succès !', 'success');
+                } else {
+                    await addDoc(collection(db, 'joueurs'), data);
+                    showMessage(document.getElementById('message'), 'Joueur ajouté avec succès !', 'success');
+                }
+                closeModal('joueurModal');
+                document.getElementById('joueurForm').reset();
+            } catch (error) {
+                showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+            }
+        });
+
+        function displayJoueurs() {
+            const tbody = document.getElementById('joueursTable');
+            tbody.innerHTML = joueurs.map(joueur => {
+                const equipe = equipes.find(e => e.id === joueur.equipeId);
+                return `
+                    <tr>
+                        <td>${joueur.nom}</td>
+                        <td>${joueur.prenom}</td>
+                        <td>${equipe?.nom || '-'}</td>
+                        <td>${joueur.poste || '-'}</td>
+                        <td>${joueur.numero || '-'}</td>
+                        <td>
+                            <button class="btn-small btn-edit" onclick="editJoueur('${joueur.id}')">✏️ Modifier</button>
+                            <button class="btn-small btn-delete" onclick="deleteJoueur('${joueur.id}')">🗑️ Supprimer</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.editJoueur = function(id) {
+            const joueur = joueurs.find(j => j.id === id);
+            document.getElementById('joueurId').value = id;
+            document.getElementById('joueurNom').value = joueur.nom;
+            document.getElementById('joueurPrenom').value = joueur.prenom;
+            document.getElementById('joueurEquipe').value = joueur.equipeId;
+            document.getElementById('joueurPoste').value = joueur.poste || '';
+            document.getElementById('joueurNumero').value = joueur.numero || '';
+            document.getElementById('joueurModalTitle').textContent = 'Modifier le joueur';
+            openModal('joueurModal');
+        };
+
+        window.deleteJoueur = async function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce joueur ?')) {
+                try {
+                    await deleteDoc(doc(db, 'joueurs', id));
+                    showMessage(document.getElementById('message'), 'Joueur supprimé avec succès !', 'success');
+                } catch (error) {
+                    showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+                }
+            }
+        };
+
+        // CRUD Événements
+        document.getElementById('evenementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('evenementId').value;
+            const data = {
+                matchId: document.getElementById('evenementMatch').value,
+                joueurId: document.getElementById('evenementJoueur').value,
+                type: document.getElementById('evenementType').value,
+                minute: parseInt(document.getElementById('evenementMinute').value),
+                description: document.getElementById('evenementDescription').value,
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                if (id) {
+                    await updateDoc(doc(db, 'evenements', id), data);
+                    showMessage(document.getElementById('message'), 'Événement modifié avec succès !', 'success');
+                } else {
+                    await addDoc(collection(db, 'evenements'), data);
+                    showMessage(document.getElementById('message'), 'Événement ajouté avec succès !', 'success');
+                }
+                closeModal('evenementModal');
+                document.getElementById('evenementForm').reset();
+            } catch (error) {
+                showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+            }
+        });
+
+        function displayEvenements() {
+            const tbody = document.getElementById('evenementsTable');
+            tbody.innerHTML = evenements.map(event => {
+                const match = matchs.find(m => m.id === event.matchId);
+                const joueur = joueurs.find(j => j.id === event.joueurId);
+                const equipe1 = equipes.find(e => e.id === match?.equipe1Id);
+                const equipe2 = equipes.find(e => e.id === match?.equipe2Id);
+                const matchLabel = match ? `${equipe1?.nom || '?'} vs ${equipe2?.nom || '?'}` : '-';
+                
+                return `
+                    <tr>
+                        <td>${matchLabel}</td>
+                        <td>${joueur ? `${joueur.prenom} ${joueur.nom}` : '-'}</td>
+                        <td>${event.type}</td>
+                        <td>${event.minute}'</td>
+                        <td>
+                            <button class="btn-small btn-edit" onclick="editEvenement('${event.id}')">✏️ Modifier</button>
+                            <button class="btn-small btn-delete" onclick="deleteEvenement('${event.id}')">🗑️ Supprimer</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.editEvenement = function(id) {
+            const event = evenements.find(e => e.id === id);
+            document.getElementById('evenementId').value = id;
+            document.getElementById('evenementMatch').value = event.matchId;
+            document.getElementById('evenementJoueur').value = event.joueurId;
+            document.getElementById('evenementType').value = event.type;
+            document.getElementById('evenementMinute').value = event.minute;
+            document.getElementById('evenementDescription').value = event.description || '';
+            document.getElementById('evenementModalTitle').textContent = 'Modifier l\'événement';
+            openModal('evenementModal');
+        };
+
+        window.deleteEvenement = async function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet événement ?')) {
+                try {
+                    await deleteDoc(doc(db, 'evenements', id));
+                    showMessage(document.getElementById('message'), 'Événement supprimé avec succès !', 'success');
+                } catch (error) {
+                    showMessage(document.getElementById('message'), 'Erreur: ' + error.message, 'error');
+                }
+            }
+        };
+
+        // Peupler les selects
+        function populateEquipesSelects() {
+            const selects = [
+                document.getElementById('matchEquipe1'),
+                document.getElementById('matchEquipe2'),
+                document.getElementById('joueurEquipe')
+            ];
+
+            selects.forEach(select => {
+                const currentValue = select.value;
+                select.innerHTML = '<option value="">Sélectionner...</option>' + 
+                    equipes.map(e => `<option value="${e.id}">${e.nom}</option>`).join('');
+                select.value = currentValue;
+            });
+        }
+
+        function populateMatchsSelects() {
+            const select = document.getElementById('evenementMatch');
+            const currentValue = select.value;
+            select.innerHTML = '<option value="">Sélectionner...</option>' + 
+                matchs.map(m => {
+                    const e1 = equipes.find(e => e.id === m.equipe1Id);
+                    const e2 = equipes.find(e => e.id === m.equipe2Id);
+                    return `<option value="${m.id}">${e1?.nom || '?'} vs ${e2?.nom || '?'}</option>`;
+                }).join('');
+            select.value = currentValue;
+        }
+
+        function populateJoueursSelects() {
+            const select = document.getElementById('evenementJoueur');
+            const currentValue = select.value;
+            select.innerHTML = '<option value="">Sélectionner...</option>' + 
+                joueurs.map(j => {
+                    const equipe = equipes.find(e => e.id === j.equipeId);
+                    return `<option value="${j.id}">${j.prenom} ${j.nom} (${equipe?.nom || '?'})</option>`;
+                }).join('');
+            select.value = currentValue;
+        }
+
+        // Fonctions utilitaires
+        window.openModal = function(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            // Réinitialiser le formulaire
+            if (modalId === 'equipeModal') {
+                document.getElementById('equipeId').value = '';
+                document.getElementById('equipeForm').reset();
+                document.getElementById('equipeModalTitle').textContent = 'Ajouter une équipe';
+            } else if (modalId === 'matchModal') {
+                document.getElementById('matchId').value = '';
+                document.getElementById('matchForm').reset();
+                document.getElementById('matchModalTitle').textContent = 'Ajouter un match';
+            } else if (modalId === 'joueurModal') {
+                document.getElementById('joueurId').value = '';
+                document.getElementById('joueurForm').reset();
+                document.getElementById('joueurModalTitle').textContent = 'Ajouter un joueur';
+            } else if (modalId === 'evenementModal') {
+                document.getElementById('evenementId').value = '';
+                document.getElementById('evenementForm').reset();
+                document.getElementById('evenementModalTitle').textContent = 'Ajouter un événement';
+            }
+        };
+
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        };
+
+        function showMessage(element, text, type) {
+            element.textContent = text;
+            element.className = 'message ' + type + ' active';
+            setTimeout(() => {
+                element.classList.remove('active');
+            }, 3000);
+        }
+
+        // Fermer les modals en cliquant à l'extérieur
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
